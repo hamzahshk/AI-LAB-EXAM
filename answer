@@ -1,0 +1,86 @@
+
+def minimax(node, alpha, beta, isMax):
+
+    if isinstance(node, int):
+        return node
+
+    if isMax:
+        best = float('-inf')
+
+        for child in node:
+            value = minimax(child, alpha, beta, False)
+
+            best = max(best, value)
+            alpha = max(alpha, best)
+
+            if alpha >= beta:
+                break
+
+        return best
+
+    else:
+        best = float('inf')
+
+        for child in node:
+            value = minimax(child, alpha, beta, True)
+
+            best = min(best, value)
+            beta = min(beta, best)
+
+            if alpha >= beta:
+                break
+
+        return best
+
+
+# Game tree
+tree = [
+    [3, 5],
+    [2, 9]
+]
+
+result = minimax(tree, float('-inf'), float('inf'), True)
+
+Algorithim
+
+MINIMAX(node, alpha, beta, isMax)
+
+    IF node is terminal
+        RETURN utility value
+
+    IF isMax = TRUE
+
+        best ← -INFINITY
+
+        FOR each child of node
+
+            value ← MINIMAX(child, alpha, beta, FALSE)
+
+            best ← MAX(best, value)
+
+            alpha ← MAX(alpha, best)
+
+            IF alpha >= beta
+                BREAK
+
+        RETURN best
+
+    ELSE
+
+        best ← +INFINITY
+
+        FOR each child of node
+
+            value ← MINIMAX(child, alpha, beta, TRUE)
+
+            best ← MIN(best, value)
+
+            beta ← MIN(beta, best)
+
+            IF alpha >= beta
+                BREAK
+
+        RETURN best
+
+END
+print("Optimal value:", result)
